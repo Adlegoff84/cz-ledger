@@ -1,4 +1,4 @@
-# household-ledger
+# cz-ledger
 
 A zero-dependency, offline-first financial dashboard for parsing monthly bank
 statements and visualizing household spending, cash flow, and recurring bills.
@@ -182,7 +182,7 @@ match your computed values. If they don't, you have a parsing error.
 ## File layout
 
 ```
-household-ledger/
+cz-ledger/
 ├── dashboard/
 │   ├── index.html      # open this in a browser
 │   ├── app.js          # all rendering logic (vanilla JS, no dependencies)

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 ## What this is
 
-`household-ledger` is an **open-source household financial dashboard**. It parses monthly
+`cz-ledger` is an **open-source household financial dashboard**. It parses monthly
 bank statements into a clean transaction dataset and visualizes spending by category,
 cash-flow trends, recurring bills, and balance history.
 
