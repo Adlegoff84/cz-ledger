@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>household-ledger — Financial Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">hl</div>
+      <div class="brand-text">
+        <h1>household-ledger</h1>
+        <p id="brand-sub">Household financial dashboard</p>
+      </div>
+    </div>
+    <div class="filters">
+      <label class="field">
+        <span>Account</span>
+        <select id="filter-account"></select>
+      </label>
+      <label class="field">
+        <span>Period</span>
+        <select id="filter-month"></select>
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="autopay">Recurring &amp; Auto-Pay</button>
+    <button class="tab" data-tab="categories">Spending</button>
+    <button class="tab" data-tab="transactions">Transactions</button>
+  </nav>
+
+  <main id="app">
+    <!-- KPI strip (always visible) -->
+    <section class="kpis" id="kpis"></section>
+
+    <!-- OVERVIEW -->
+    <section class="panel-group" data-panel="overview">
+      <div class="card span-2">
+        <div class="card-head"><h2>Balance history</h2><span class="hint" id="balance-hint"></span></div>
+        <div id="balance-chart" class="chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Cash flow by month</h2></div>
+        <div id="cashflow-chart" class="chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Statement reconciliation</h2><span class="hint">computed vs. statement footer</span></div>
+        <div id="recon-list"></div>
+      </div>
+      <div class="card span-2">
+        <div class="card-head"><h2>Top spending categories</h2><span class="hint" id="overview-cat-hint"></span></div>
+        <div id="overview-categories"></div>
+      </div>
+    </section>
+
+    <!-- AUTO-PAY -->
+    <section class="panel-group hidden" data-panel="autopay">
+      <div class="card span-3">
+        <div class="card-head">
+          <h2>Auto-pay schedule</h2>
+          <span class="hint" id="autopay-hint"></span>
+        </div>
+        <div id="autopay-summary" class="mini-kpis"></div>
+        <div id="autopay-table"></div>
+      </div>
+      <div class="card span-3">
+        <div class="card-head"><h2>Detected recurring payees</h2><span class="hint">appears in 2+ months</span></div>
+        <div id="recurring-table"></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="panel-group hidden" data-panel="categories">
+      <div class="card span-2">
+        <div class="card-head"><h2>Spending vs. budget</h2><span class="hint" id="budget-hint"></span></div>
+        <div id="budget-bars"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Where the money went</h2></div>
+        <div id="category-breakdown"></div>
+      </div>
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section class="panel-group hidden" data-panel="transactions">
+      <div class="card span-3">
+        <div class="card-head">
+          <h2>Transactions</h2>
+          <div class="tx-controls">
+            <input type="search" id="tx-search" placeholder="Search payee or description…" />
+            <select id="tx-category"></select>
+          </div>
+        </div>
+        <div id="tx-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="footer-meta"></span>
+    <span>All data is local · nothing leaves this machine</span>
+  </footer>
+
+  <!-- Data (plain scripts so the page opens by double-click, offline) -->
+  <script src="../data/ledger.js"></script>
+  <script src="../data/budgets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

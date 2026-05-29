@@ -1,0 +1,15 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+.vscode/
+.idea/
+
+# Your personal statement PDFs contain PII — keep them out of version control.
+# Store them locally or in a separate private repo.
+accounts/*/statements/*.pdf
+
+# If you generate derived data files with real numbers, keep those private too.
+# data/ledger.js is tracked here only because it contains sample/synthetic data.
